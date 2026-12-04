@@ -50,7 +50,8 @@ as it is. No second format, no new publish tool.
 
 **Freshness is the replay floor's job.** No new `sequence` field:
 `issued_at` is already signed, already monotonic per device, and the
-replay floor (`2026-10-15-replay-floor.md`, `MobDeliver.Floor`) already
+replay floor ([2026-10-15-replay-floor.md](2026-10-15-replay-floor.md),
+`lib/mob_deliver/floor.ex`) already
 refuses any manifest older than the newest one the device has verified,
 or a different one with the same `issued_at`, and is never lowered by a
 rollback. Its review for this change found the floor could be lost across
@@ -86,8 +87,7 @@ static host look routine.
   once.
 * Two publishes must not share an `issued_at` second and a publish must be
   later than the one it replaces (the replay floor ADR's follow-up,
-  MOB-486: `mob_deliver_server` after 0.2.0 dates a publish after the
-  manifest it replaces, GenericJam/mob_deliver_server#2; 0.2.0 stamps the
-  current second).
+  MOB-486: `mob_deliver_server` 0.3.0 and later dates a publish after the
+  manifest it replaces; 0.2.0 stamps the current second).
 * JIT refresh (`resolve/1` of a screen the active manifest doesn't have)
   reads the same file and is refused the same way when it's stale.

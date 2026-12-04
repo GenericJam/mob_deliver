@@ -8,6 +8,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-03
+
 ### Added
 - **Static endpoints** (`config :mob_deliver, endpoint_type: :static`):
   the manifest is fetched with `GET <endpoint>/manifests/<app>/<channel>.json`
@@ -16,9 +18,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
   server. Blobs, verification, install, rollback and the update gate are
   unchanged. A stale copy from a CDN (or a replayed older publish) is
   refused by the replay floor like any older manifest. Any other
-  `endpoint_type` (`false` included; only unset means `:server`) disables
-  the plugin at boot (`{:invalid_endpoint_type, value}`). See
+  `endpoint_type` (`false` included; unset or `nil` means `:server`)
+  disables the plugin at boot (`{:invalid_endpoint_type, value}`). See
   `decisions/2026-11-13-static-endpoint.md`.
+- `MobDeliver.Store.persisted_bodies/1`: the signed manifest bodies
+  (active and previous) in the store's persisted state, read from disk
+  without verifying them; the update gate recovers its floor from them.
 
 ### Security
 - **The replay floor fails closed.** A fetched manifest is no longer

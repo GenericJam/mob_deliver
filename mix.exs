@@ -1,7 +1,7 @@
 defmodule MobDeliver.MixProject do
   use Mix.Project
 
-  @version "0.4.0"
+  @version "0.4.1"
   @source_url "https://github.com/GenericJam/mob_deliver"
 
   def project do
@@ -52,6 +52,7 @@ defmodule MobDeliver.MixProject do
         "guides/store_review.md",
         "decisions/2026-09-19-scope-and-wire-format.md",
         "decisions/2026-10-15-replay-floor.md",
+        "decisions/2026-11-13-static-endpoint.md",
         "CHANGELOG.md",
         "LICENSE"
       ]

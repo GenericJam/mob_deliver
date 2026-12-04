@@ -152,13 +152,13 @@ publish directory (section 4) can be served as it is by any static host:
 ```bash
 # a gh-pages branch checked out in ../site, served at https://<owner>.github.io/<repo>/
 mix mob_deliver.publish --app com.example.myapp --channel production --out ../site/ota
-git -C ../site add -A ota && git -C ../site commit -m "OTA publish" && git -C ../site push
+git -C ../site add -A ota/manifests ota/beam && git -C ../site commit -m "OTA publish" && git -C ../site push
 # config :mob_deliver, endpoint: "https://<owner>.github.io/<repo>/ota", endpoint_type: :static
 ```
 
 * Publish into the same directory each time, so blobs earlier manifests
   name stay published (prune with `mix mob_deliver.prune` as for a
-  server), and so mob_deliver_server after 0.2.0 can date the new
+  server), and so mob_deliver_server 0.3.0 and later can date the new
   manifest after the one it replaces (below).
 * Static hosts cache. GitHub Pages serves `max-age=600`: for up to ten
   minutes after a publish a device may get the previous manifest. One
@@ -225,13 +225,13 @@ signed publish to bring back code you've since fixed. So:
   (a new `issued_at`). Putting the old manifest file back on the server
   only reaches devices that never fetched the newer one.
 * Two different manifests with the same `issued_at` are refused on any
-  device that saw the other one first. mob_deliver_server after 0.2.0
+  device that saw the other one first. mob_deliver_server 0.3.0 and later
   dates a publish one second after the manifest it replaces when the clock
-  isn't already later (MOB-486); with 0.2.0, which stamps the current
+  isn't already later; with 0.2.0, which stamps the current
   second, don't publish twice within a second.
 * A publish dated in the future (a machine with a wrong clock) holds every
   device that fetches it above all later publishes until that time
-  passes. With mob_deliver_server after 0.2.0 the next publish is simply
+  passes. With mob_deliver_server 0.3.0 and later the next publish is simply
   dated after it. With 0.2.0, publish with an `issued_at` after it
   (`MobDeliverServer.publish/2` takes `:issued_at`) and give every publish
   until the bad time has passed an explicit `issued_at` later than the
