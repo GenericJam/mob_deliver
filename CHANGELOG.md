@@ -6,7 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ---
 
-## [Unreleased]
+## [0.4.2] - 2026-12-31
+
+### Changed
+- **Works with mob 0.10.** The requirement is `~> 0.9 and >= 0.9.15` (was
+  `~> 0.9.15`, which excluded 0.10.0), so an app can upgrade to mob 0.10 and
+  mob_dev 0.8 with mob_deliver in its deps.
 
 ## [0.4.1] - 2026-12-03
 
